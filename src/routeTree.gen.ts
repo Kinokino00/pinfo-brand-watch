@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as StyleARouteImport } from './routes/style-a'
+import { Route as StyleBRouteImport } from './routes/style-b'
+import { Route as StyleCRouteImport } from './routes/style-c'
+import { Route as StyleDRouteImport } from './routes/style-d'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StyleARoute = StyleARouteImport.update({
+  id: '/style-a',
+  path: '/style-a',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StyleBRoute = StyleBRouteImport.update({
+  id: '/style-b',
+  path: '/style-b',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StyleCRoute = StyleCRouteImport.update({
+  id: '/style-c',
+  path: '/style-c',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StyleDRoute = StyleDRouteImport.update({
+  id: '/style-d',
+  path: '/style-d',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/style-a': typeof StyleARoute
+  '/style-b': typeof StyleBRoute
+  '/style-c': typeof StyleCRoute
+  '/style-d': typeof StyleDRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/style-a': typeof StyleARoute
+  '/style-b': typeof StyleBRoute
+  '/style-c': typeof StyleCRoute
+  '/style-d': typeof StyleDRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/style-a': typeof StyleARoute
+  '/style-b': typeof StyleBRoute
+  '/style-c': typeof StyleCRoute
+  '/style-d': typeof StyleDRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/login' | '/style-a' | '/style-b' | '/style-c' | '/style-d'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/login' | '/style-a' | '/style-b' | '/style-c' | '/style-d'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/style-a'
+    | '/style-b'
+    | '/style-c'
+    | '/style-d'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LoginRoute: typeof LoginRoute
+  StyleARoute: typeof StyleARoute
+  StyleBRoute: typeof StyleBRoute
+  StyleCRoute: typeof StyleCRoute
+  StyleDRoute: typeof StyleDRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/style-a': {
+      id: '/style-a'
+      path: '/style-a'
+      fullPath: '/style-a'
+      preLoaderRoute: typeof StyleARouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/style-b': {
+      id: '/style-b'
+      path: '/style-b'
+      fullPath: '/style-b'
+      preLoaderRoute: typeof StyleBRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/style-c': {
+      id: '/style-c'
+      path: '/style-c'
+      fullPath: '/style-c'
+      preLoaderRoute: typeof StyleCRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/style-d': {
+      id: '/style-d'
+      path: '/style-d'
+      fullPath: '/style-d'
+      preLoaderRoute: typeof StyleDRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LoginRoute: LoginRoute,
+  StyleARoute: StyleARoute,
+  StyleBRoute: StyleBRoute,
+  StyleCRoute: StyleCRoute,
+  StyleDRoute: StyleDRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,3 @@
+import { Headline, PageFrame, SearchCTA, subheading, NewsCard } from '@/components/pinfo/Content';
+import editorial from '@/assets/editorial.asset.json';
+export function StyleA() { return <PageFrame style="a"><section className="hero hero-a wrap"><div className="hero-copy"><div className="eyebrow"><span/>把喜歡的消息，留在生活裡</div><Headline/><p className="hero-subheading">{subheading}</p><SearchCTA/></div><div className="editorial-scene"><span className="scene-caption">每個喜歡，都有新篇章。</span><img src={editorial.url} alt="奶油色購物袋、陶瓶、書本與信封組成的溫暖日常靜物插畫" fetchPriority="high"/><NewsCard kind={0} className="editorial-card"/><span className="scene-bottom">你的品牌小日常，由我們留意。</span></div></section></PageFrame>; }

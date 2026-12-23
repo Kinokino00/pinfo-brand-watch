@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# Project rules
+- Use TanStack Start file routes for the six specified public pages; no backend is needed for the visual prototype.
+- Keep each visual direction in src/styles/style-a through style-d with PascalCase components; share only reusable Pinfo content and controls in src/components/pinfo.
+- Define palette and font variables in src/styles.css so each direction stays independently themeable.

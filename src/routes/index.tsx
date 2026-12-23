@@ -1,23 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { styles, Headline, NewsCard, pageMeta } from '@/components/pinfo/Content';
+import { BentoArt } from '@/styles/style-c/StyleC';
+import editorial from '@/assets/editorial.asset.json';
+import city from '@/assets/city.asset.json';
+export const Route = createFileRoute('/')({ head: () => pageMeta('四種風格，同一個喜歡', '探索 Pinfo 的四種設計：溫暖編輯風、晴空慢生活、俐落情報格與城市新鮮誌。'), component: Index });
+function Index() { const [ready, setReady] = useState(false); useEffect(() => setReady(true), []); return <div className="comparison">{ready && <span data-testid="comparison-ready" hidden/>}<header className="comparison-nav wrap"><Link to="/" className="wordmark">Pinfo<span className="wordmark-dot">.</span></Link><span>品牌消息，為你而來。</span><Link to="/login">登入<ArrowUpRight size={15}/></Link></header><main className="wrap"><section className="comparison-intro"><div className="comparison-kicker"><span/>設計風格探索</div><h1>四種風格，<span>同一個喜歡。</span></h1><p>為 Pinfo 找一個你喜歡的樣子。<br className="mobile-break"/>選一張卡片，探索完整體驗。</p><div className="comparison-count">四個設計方向<span>↓</span></div></section><div className="comparison-grid">{styles.map(s => <Link to={s.path} className={`preview-card preview-${s.key}`} key={s.key} aria-label={`探索設計 ${s.key.toUpperCase()}：${s.name}`}><div className={`preview-art theme-${s.key}`}><div className="mini-nav"><b>Pinfo.</b><span>怎麼運作　常見問題　登入 ↗</span></div><div className="mini-hero"><div className="mini-copy"><span className="mini-eyebrow">{s.key === 'a' ? '把喜歡的消息，留在生活裡' : s.key === 'b' ? '你的喜歡，有人悄悄放在心上' : s.key === 'c' ? '品牌情報，精準到位' : '城市有新鮮事。'}</span><Headline/><p>喜歡的品牌有消息，讓 Pinfo 替你留意。</p><span className="mini-button">免費試用一個月 ↗</span></div>{s.key === 'a' && <img src={editorial.url} alt="溫暖米色靜物插畫設計預覽"/>}{s.key === 'b' && <><NewsCard kind={0} className="mini-float-one"/><NewsCard kind={1} className="mini-float-two"/><span className="mini-spark">✧</span></>}{s.key === 'c' && <BentoArt mini/>}{s.key === 'd' && <img src={city.url} alt="鮮明台北街頭海報設計預覽"/>}</div><div className="preview-letter">{s.key.toUpperCase()}</div></div><div className="preview-description"><div><span className="design-number">設計 {s.key.toUpperCase()}</span><h2>{s.name}</h2><p>{s.description}</p><small>{s.tags}</small></div><span className="preview-arrow"><ArrowUpRight size={22}/></span></div></Link>)}</div><section className="comparison-note"><span>相同的 Pinfo，不同的個性。</span><p>每個版本都包含完整介紹、運作方式與常見問題，<br className="mobile-break"/>也可以用頁面右下角的切換器，輕鬆比較。</p><Link to="/style-a">從溫暖編輯風開始<ArrowRight size={16}/></Link></section></main><footer className="comparison-footer wrap"><span>© 2026 Pinfo</span><span>此為視覺原型，未提供實際追蹤或通知服務。</span><span>為每個喜歡而設計。</span></footer></div>; }
